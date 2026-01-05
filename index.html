@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Barcode Generator & Reader</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Barcode Generator -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+  <!-- Barcode Reader -->
+  <script src="https://unpkg.com/quagga/dist/quagga.min.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Barcode Generator & Reader</h1>
+
+    <!-- Generator -->
+    <div class="card">
+      <h2>Generate Barcode</h2>
+      <input type="text" id="barcodeText" placeholder="Enter text or number">
+      <button onclick="generateBarcode()">Generate</button>
+
+      <svg id="barcode"></svg>
+      <button onclick="downloadBarcode()">Download</button>
+    </div>
+
+    <!-- Reader -->
+    <div class="card">
+      <h2>Read Barcode</h2>
+      <input type="file" accept="image/*" onchange="readBarcode(this)">
+      <p id="result">Result: --</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
